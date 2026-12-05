@@ -3,6 +3,21 @@ const form = document.querySelector("#task-form");
 const input = document.querySelector("#task-input");
 const emptyState = document.querySelector("#empty-state");
 
+
+// Persistent Study Queue section
+
+function loadTasks() {
+    try {
+        const parsed = JSON.parse(localStorage.getItem("study-queue") ?? "[]");
+        return Array.isArray(parsed) ? parsed : [];
+    } catch {
+        return [];
+    }
+}
+function saveTasks(tasks) {
+    localStorage.setItem("study-queue", JSON.stringify(tasks));
+}
+
 function render() {
     emptyState.hidden = list.children.length > 0;
 }
@@ -60,16 +75,3 @@ list.addEventListener("click", (event) => {
 
     render();
 });
-// Persistent Study Queue section
-
-function loadTasks() {
-    try {
-        const parsed = JSON.parse(localStorage.getItem("study-queue") ?? "[]");
-        return Array.isArray(parsed) ? parsed : [];
-    } catch {
-        return [];
-    }
-}
-function saveTasks(tasks) {
-    localStorage.setItem("study-queue", JSON.stringify(tasks));
-}
