@@ -2,7 +2,7 @@ const list = document.querySelector("#tasks");
 const form = document.querySelector("#task-form");
 const input = document.querySelector("#task-input");
 const emptyState = document.querySelector("#empty-state");
-
+const tasks = loadTasks();
 
 // Persistent Study Queue section
 
