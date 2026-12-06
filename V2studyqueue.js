@@ -83,25 +83,5 @@ form.addEventListener("submit", event => {
     input.focus();
 });
 
-form.addEventListener("submit", event => {
-    event.preventDefault();
 
-    const taskText = input.value.trim();
-    if (!taskText) {
-        input.focus();
-        return;
-    }
-
-    tasks.push({
-        text: taskText,
-        completed: false
-    });
-
-    input.value = "";
-    input.focus();
-    save();
-    render();
-});
-
-save();
 render();
