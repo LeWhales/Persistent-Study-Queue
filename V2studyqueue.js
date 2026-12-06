@@ -100,8 +100,8 @@ form.addEventListener("submit", event => {
     input.value = "";
     input.focus();
     save();
-    Render();
+    render();
 });
 
-save():
-Render();
+save();
+render();
