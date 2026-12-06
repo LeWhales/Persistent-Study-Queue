@@ -8,16 +8,21 @@ const tasks = loadTasks();
 
 function loadTasks() {
     try {
-        const parsed = JSON.parse(localStorage.getItem("study-queue") ?? "[]");
-        return Array.isArray(parsed) ? parsed : [];
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
+
+        return Array.isArray(saved)
+            ? saved.filter(
+                task =>
+                    task &&
+                    typeof task.id === "string" &&
+                    typeof task.text === "string" &&
+                    typeof task.completed === "boolean"
+            )
+            : [];
     } catch {
         return [];
     }
 }
-function saveTasks(tasks) {
-    localStorage.setItem("study-queue", JSON.stringify(tasks));
-}
-
 function render() {
     emptyState.hidden = list.children.length > 0;
 }
