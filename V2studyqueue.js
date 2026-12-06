@@ -72,6 +72,6 @@ list.addEventListener("click", (event) => {
                 ? "Undo"
                 : "Complete";
     }
-
+    saveTasks(tasks);
     render();
 });
