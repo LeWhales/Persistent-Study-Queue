@@ -83,24 +83,25 @@ form.addEventListener("submit", event => {
     input.focus();
 });
 
-list.addEventListener("click", event => {
-    const button = event.target.closest("button[data-action]");
-    if (!button || !list.contains(button)) return;
+form.addEventListener("submit", event => {
+    event.preventDefault();
 
-    const item = button.closest("li");
-    const task = tasks.find(candidate => candidate.id === item.dataset.id);
-    if (!task) return;
-
-    if (button.dataset.action === "remove") {
-        tasks = tasks.filter(candidate => candidate.id !== task.id);
+    const taskText = input.value.trim();
+    if (!taskText) {
+        input.focus();
+        return;
     }
 
-    if (button.dataset.action === "complete") {
-        task.completed = !task.completed;
-    }
+    tasks.push({
+        text: taskText,
+        completed: false
+    });
 
-    saveTasks();
-    render();
+    input.value = "";
+    input.focus();
+    save();
+    Render();
 });
 
-render();
+save():
+Render();
